@@ -16,6 +16,7 @@ pixi_jll = "4d7b5844-a134-5dcd-ac86-c8f19cd51bed"
 
 [compat]
 Aqua = "0 - 999"
+CompilerSupportLibraries_jll = "0 - 999"
 FileWatching = "<0.0.1, 1"
 JSON = "1.2"
 Markdown = "1, < 0.0.1"
@@ -32,9 +33,10 @@ pixi_jll = "0.76.2, 0.76.2 - 1"
 
 [extras]
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+CompilerSupportLibraries_jll = "e66e0078-7015-5450-92f7-15fbd957f2ae"
 OpenSSL_jll = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 TestItemRunner = "f8b46487-2199-4994-9208-9a1283c18c0a"
 
 [targets]
-test = ["Aqua", "OpenSSL_jll", "Test", "TestItemRunner"]
+test = ["Aqua", "CompilerSupportLibraries_jll", "OpenSSL_jll", "Test", "TestItemRunner"]

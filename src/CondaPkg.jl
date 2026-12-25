@@ -9,6 +9,7 @@ if isdefined(Base, :Experimental) &&
 end
 
 using Base: @kwdef
+using Base.Libc: Libdl
 using JSON: JSON
 using FileWatching: Pidfile
 using Preferences: @load_preference
