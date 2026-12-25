@@ -169,11 +169,26 @@ const _compatible_libstdcxx_ng_versions = [
     (v"3.4.19", ">=3.4,<4.9"),
 ]
 
-const _libstdcxx_max_minor_version = let
-    v = _compatible_libstdcxx_ng_versions[1][1]
-    @assert v.major == 3
-    @assert v.minor == 4
-    Int(v.patch)
+"""
+    _loaded_libstdcxx_version()
+
+Version of the libstdc++ loaded into Julia, or `nothing` if there isn't one.
+
+Used instead of `Base.BinaryPlatforms.detect_libstdcxx_version`, which on Julia 1.13 returns
+`nothing` once CompilerSupportLibraries_jll is loaded (JuliaLang/julia#63967).
+"""
+function _loaded_libstdcxx_version()
+    paths = filter(contains("libstdc++"), Libdl.dllist())
+    isempty(paths) && return nothing
+    Libdl.dlopen(first(paths), Libdl.RTLD_NOLOAD) do handle
+        for (version, _) in _compatible_libstdcxx_ng_versions
+            symbol = "GLIBCXX_$version"
+            if Libdl.dlsym(handle, symbol; throw_error = false) !== nothing
+                return version
+            end
+        end
+        return nothing
+    end
 end
 
 """
@@ -212,8 +227,7 @@ function _compatible_libstdcxx_version(bound)
     if !Sys.islinux()
         return nothing
     end
-    loaded_libstdcxx_version =
-        Base.BinaryPlatforms.detect_libstdcxx_version(_libstdcxx_max_minor_version)
+    loaded_libstdcxx_version = _loaded_libstdcxx_version()
     if loaded_libstdcxx_version === nothing
         return nothing
     end

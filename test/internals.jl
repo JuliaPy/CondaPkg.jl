@@ -178,6 +178,18 @@ end
     end
 end
 
+@testitem "_loaded_libstdcxx_version" begin
+    include("setup.jl")
+    using Base.Libc: Libdl
+    # on Julia 1.13 this stops Base from detecting libstdc++ (JuliaLang/julia#63967)
+    using CompilerSupportLibraries_jll
+    if Sys.islinux() && any(contains("libstdc++"), Libdl.dllist())
+        @test CondaPkg._loaded_libstdcxx_version() isa VersionNumber
+        @test CondaPkg._compatible_libstdcxx_version() isa String
+        @test CondaPkg._compatible_libstdcxx_ng_version() isa String
+    end
+end
+
 @testitem "_compatible_libstdcxx_ng_version" begin
     include("setup.jl")
     @testset "$new_bound" for new_bound in [nothing, "", "foo"]
