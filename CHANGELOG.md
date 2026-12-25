@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.39 (2026-12-25)
 * Update `libstdcxx` and `libstdcxx-ng` compatibility bounds through GCC 16.2.
 * Pixi backends now specify the full platform when resolving. This means that
   environments using CUDA (e.g. `pytorch-gpu`) should now resolve correctly.
 * Bug fix: the `libstdcxx` and `libstdcxx-ng` `<=julia` bounds no longer disappear on Julia
   1.13 when CompilerSupportLibraries_jll is loaded first (e.g. by Flux).
+* 🎄 Merry Christmas!
 
 ## 0.2.38 (2026-10-12)
 * Bug fixes.
